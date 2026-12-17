@@ -17,14 +17,16 @@ Backup konfigurasi ricing **CachyOS + Hyprland (Lucid)** sebelum uninstall Linux
 
 ## Cara Restore (jika install CachyOS lagi)
 
-1. Install paket dari daftar:
-   ```bash
-   sudo pacman -S --needed - < packages-native.txt
-   paru -S --needed - < packages-aur.txt
-   ```
-2. Salin konfigurasi ke `~/.config/`:
-   ```bash
-   cp -a config/* ~/.config/
-   ```
-3. Untuk Zen Browser (setelah buka Zen sekali agar profil terbentuk):
-   Salin isi `zen-chrome/` ke folder profil Zen (`~/.config/zen/<profile>/chrome/` dan `user.js` ke root profil).
+Jalankan installer otomatis:
+
+```bash
+git clone https://github.com/Haqim18390/lucid-dotfiles.git
+cd lucid-dotfiles
+./install.sh
+```
+
+Installer akan otomatis:
+1. Menginstall paket dari `packages-native.txt` & `packages-aur.txt` (dengan konfirmasi).
+2. Mem-backup `~/.config` lama jika ada, lalu menyalin semua ricing `config/*` ke `~/.config/`.
+3. Mengatur **Zen Browser** sebagai default browser dan memasang tema **Nebula + Frosted Glass** ke profil Zen.
+4. Menyiapkan izin **Spicetify** untuk `/opt/spotify` (opsional) dan me-reload Hyprland.
