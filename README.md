@@ -38,7 +38,13 @@
 
 <img src="assets/spotify-visualizer.png" alt="Spotify Party Visualizer" width="100%" />
 
-🎬 **[Watch Full Desktop Demo Video (`demo.mp4`)](assets/demo.mp4)**
+<br /><br />
+
+**Live Demo Preview** *(click to watch full video with audio)*
+
+<a href="assets/demo.mp4">
+  <img src="assets/preview.webp" alt="Lucid Hyprland Live Demo Preview" width="100%" />
+</a>
 
 </div>
 
