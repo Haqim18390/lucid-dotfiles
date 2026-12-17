@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-CBA6F7?style=for-the-badge&logo=gnubash&logoColor=0b0f19" alt="Kitty + Fish" />
 </p>
 
-[Showcase](#-showcase) • [Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Credits](#-credits)
+[Showcase](#-showcase) • [Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Changelog](CHANGELOG.md) • [Credits](#-credits)
 
 </div>
 
