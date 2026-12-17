@@ -1,45 +1,117 @@
-# Lucid Dotfiles (CachyOS + Hyprland)
+<div align="center">
 
-Personal **CachyOS + Hyprland (Lucid)** dotfiles featuring a scrolling layout, custom trackpad gestures, keybindings, Spicetify setup, and a **Nebula + Frosted Glass** theme for Zen Browser.
+# ✨ Lucid Dotfiles
 
-## What's Included
+**A sleek, frosted-glass CachyOS + Hyprland desktop built around Lucid (Quickshell), Niri-style scrolling layout, custom trackpad gestures, and Nebula Zen Browser.**
 
-- **`config/hypr/`** — Hyprland configuration (scrolling layout, custom trackpad gestures, `movefocus_cycles_fullscreen`, environment variables)
-- **`config/lucid/`** — Lucid shell configuration & custom `keybinds.json`
-- **`config/quickshell/`** — Lucid Quickshell desktop environment
-- **`config/kitty/`**, **`config/fish/`**, **`config/starship.toml`** — Terminal & shell setup
-- **`config/spicetify/`** — Spicetify + Marketplace configuration
-- **`config/uwsm/`**, **`config/mimeapps.list`**, **`config/gtk-3.0/`**, **`config/gtk-4.0/`**, **`config/qt6ct/`** — Session environment & GTK/Qt theming
-- **`zen-chrome/`** — **Nebula + Frosted Glass** CSS theme & `user.js` for Zen Browser
-- **`packages-native.txt`** & **`packages-aur.txt`** — Explicit pacman & AUR package lists
+<p>
+  <img src="https://img.shields.io/badge/OS-CachyOS-00AA88?style=for-the-badge&logo=archlinux&logoColor=white" alt="CachyOS" />
+  <img src="https://img.shields.io/badge/WM-Hyprland-58E1FF?style=for-the-badge&logo=hyprland&logoColor=0b0f19" alt="Hyprland" />
+  <img src="https://img.shields.io/badge/Shell-Lucid%20(Quickshell)-89B4FA?style=for-the-badge&logo=qt&logoColor=0b0f19" alt="Quickshell" />
+  <img src="https://img.shields.io/badge/Browser-Zen%20%2B%20Nebula-F38BA8?style=for-the-badge&logo=firefox&logoColor=0b0f19" alt="Zen Browser" />
+  <img src="https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-CBA6F7?style=for-the-badge&logo=gnubash&logoColor=0b0f19" alt="Kitty + Fish" />
+</p>
 
-## Key Highlights
+[Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Credits](#-credits)
 
-### Custom Keybindings
+</div>
+
+---
+
+## 🌟 Features
+
+- **Niri-Style Scrolling Workflow** — Smooth horizontal column scrolling (`scrolling` layout) with 3-finger trackpad swipes (`scroll_move`) and layout-aware column swapping.
+- **Dynamic Glassmorphism** — Lucid's live wallpaper-driven color palette synced across Hyprland, Quickshell widgets, Kitty, GTK/Qt, Spicetify, and Zen Browser.
+- **Nebula + Frosted Glass Zen Browser** — Custom translucent frosted sidebar (`backdrop-filter: blur`) and clean compact mode powered by Nebula + `fx-autoconfig`.
+- **Intuitive Special Workspaces** — Dedicated slide-over workspaces for Music (Spotify), System Monitor (`btop`), Comms, To-do, Scratchpad, and Minimized windows — all reachable via keyboard or 3-finger vertical swipes.
+- **One-Command Installer** — Automated `install.sh` that safely backs up existing configs, installs packages, applies dotfiles, configures Zen Browser theming, and reloads Hyprland.
+
+---
+
+## 🧩 Setup Overview
+
+| Component | Choice |
+| :--- | :--- |
+| **Distro** | [CachyOS](https://cachyos.org/) (Arch-based) |
+| **Window Manager** | [Hyprland](https://hypr.land/) (Lua config, `scrolling` layout) |
+| **Desktop Shell** | Lucid ([Quickshell](https://quickshell.outfoxxed.me/)) |
+| **Terminal** | [Kitty](https://sw.kovidgoyal.net/kitty/) + [Fish](https://fishshell.com/) + [Starship](https://starship.rs/) |
+| **Browser** | [Zen Browser](https://zen-browser.app/) with [Nebula](https://github.com/JustAdumbPrsn/Zen-Nebula) + Frosted Glass CSS |
+| **Music** | Spotify + [Spicetify](https://spicetify.app/) & Marketplace |
+| **Session** | UWSM + `xdg-desktop-portal-hyprland` |
+
+---
+
+## ⌨️ Keybindings & Gestures
+
+<details open>
+<summary><b>Window & App Shortcuts</b></summary>
+
 | Shortcut | Action |
 | :--- | :--- |
-| `Super + Return` | Open Kitty terminal |
+| `Super` (tap) | App Launcher |
+| `Super + Return` / `F9` | Kitty Terminal |
 | `Super + Q` | Close active window |
-| `Super + F` | Toggle maximize |
-| `Super + Shift + F` | Toggle fullscreen |
-| `Super + N` / `Super + Shift + N` | Minimize / toggle minimized windows |
-| `Super + V` | Toggle floating |
-| `Super + Arrow` | Move focus (works while maximized) |
-| `Super + Shift + Arrow` | Swap column / window |
+| `Super + F` | Toggle Maximize |
+| `Super + Shift + F` | Toggle Fullscreen |
+| `Super + V` | Toggle Floating (auto-resize & center) |
+| `Super + N` | Minimize / restore active window |
+| `Super + Shift + N` | Show / hide minimized windows |
+| `Super + Arrow` | Move focus (works even while maximized) |
+| `Super + Shift + Arrow` | Swap column / window position |
 | `Super + C` | VS Code |
 | `Super + D` | Discord |
 | `Super + M` | Spotify (`special:music`) |
-| `Super + Shift + S` | Region screenshot |
+| `Super + E` | File Manager (`lumen`) |
+| `Super + Shift + S` | Region Screenshot |
+| `Super + /` | Interactive Keybinds Cheat Sheet |
 
-### Trackpad Gestures
+</details>
+
+<details open>
+<summary><b>Trackpad Gestures</b></summary>
+
 | Gesture | Action |
 | :--- | :--- |
-| 3-finger Left / Right | Scroll windows horizontally (`scroll_move`) |
-| 3-finger Up / Down | Cycle special workspaces |
-| 4-finger Left / Right | Switch workspaces |
-| 4-finger Up / Down | Workspace overview |
+| **3-finger Left / Right** | Scroll windows horizontally (`scroll_move`, Niri-style) |
+| **3-finger Up / Down** | Cycle special workspaces (`special`, `music`, `comms`, `todo`, `sysmon`) |
+| **4-finger Left / Right** | Switch workspaces |
+| **4-finger Up / Down** | Open / close workspace overview |
 
-## Installation
+</details>
+
+<details>
+<summary><b>Repository Structure</b></summary>
+
+```text
+lucid-dotfiles/
+├── config/
+│   ├── hypr/            # Hyprland Lua config, gestures, window rules, env
+│   ├── lucid/           # Keybinds, dynamic theme templates & scripts
+│   ├── quickshell/      # Lucid shell bar, dock, widgets, lockscreen
+│   ├── kitty/           # Kitty terminal config & colors
+│   ├── fish/            # Fish shell configuration
+│   ├── spicetify/       # Spicetify + Marketplace setup
+│   ├── uwsm/            # Wayland session environment
+│   ├── gtk-3.0/         # GTK3 theme config
+│   ├── gtk-4.0/         # GTK4 theme config
+│   ├── qt6ct/           # Qt6 theme config
+│   ├── starship.toml    # Starship prompt
+│   └── mimeapps.list    # Default apps (Zen Browser, Lumen, Lens)
+├── zen-chrome/          # Zen Browser Nebula + Frosted Glass theme & user.js
+├── packages-native.txt  # Explicit pacman package list
+├── packages-aur.txt     # Explicit AUR package list
+└── install.sh           # Automated installer with config backup
+```
+
+</details>
+
+---
+
+## 🚀 Installation
+
+> [!IMPORTANT]
+> Designed for **Arch / CachyOS** with **Hyprland**. Existing folders in `~/.config/` are automatically backed up to `~/.config-backup-<timestamp>` before anything is overwritten.
 
 ```bash
 git clone https://github.com/Haqim18390/lucid-dotfiles.git
@@ -47,4 +119,14 @@ cd lucid-dotfiles
 ./install.sh
 ```
 
-The installer will prompt before installing packages, automatically back up any existing `~/.config` files, apply all configs, configure Zen Browser defaults and theming, set up Spicetify permissions, and reload Hyprland.
+> [!TIP]
+> After installation finishes, **log out and log back in** (or reboot) so UWSM environment variables, Zen Browser transparency, and Hyprland modules take full effect. Press `Super + /` anytime to view the live keybinds sheet.
+
+---
+
+## 🙏 Credits
+
+- **[Hyprland](https://hypr.land/)** — Dynamic tiling & scrolling Wayland compositor
+- **[Quickshell](https://quickshell.outfoxxed.me/)** & **Lucid** — Desktop shell & dynamic theming engine
+- **[Zen-Nebula](https://github.com/JustAdumbPrsn/Zen-Nebula)** by `JustAdumbPrsn` — Base glassmorphism theme for Zen Browser
+- **[Spicetify](https://spicetify.app/)** — Spotify theming & Marketplace
