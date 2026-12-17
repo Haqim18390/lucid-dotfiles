@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/Shell-Lucid%20(Quickshell)-89B4FA?style=for-the-badge&logo=qt&logoColor=0b0f19" alt="Quickshell" />
   <img src="https://img.shields.io/badge/Browser-Zen%20%2B%20Nebula-F38BA8?style=for-the-badge&logo=firefox&logoColor=0b0f19" alt="Zen Browser" />
   <img src="https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-CBA6F7?style=for-the-badge&logo=gnubash&logoColor=0b0f19" alt="Kitty + Fish" />
+  <a href="https://trakteer.id/Qimjongunch/gift"><img src="https://img.shields.io/badge/Support-Trakteer-BE1E2D?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support on Trakteer" /></a>
 </p>
 
 [Showcase](#-showcase) • [Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Changelog](CHANGELOG.md) • [Credits](#-credits)
@@ -194,3 +195,13 @@ Want to revert to your previous setup? Restore your automatic backup in one comm
 - **[Quickshell](https://quickshell.outfoxxed.me/)** & **Lucid** — Desktop shell & dynamic theming engine
 - **[Zen-Nebula](https://github.com/JustAdumbPrsn/Zen-Nebula)** by `JustAdumbPrsn` — Base glassmorphism theme for Zen Browser
 - **[Spicetify](https://spicetify.app/)** — Spotify theming & Marketplace
+
+---
+
+## 💖 Support
+
+If you enjoy these dotfiles and want to support my work, you can buy me a treat on Trakteer!
+
+<a href="https://trakteer.id/Qimjongunch/gift">
+  <img src="https://img.shields.io/badge/Trakteer-Support%20Me-BE1E2D?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support on Trakteer" />
+</a>
