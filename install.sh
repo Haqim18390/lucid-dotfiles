@@ -64,7 +64,19 @@ if [[ -n "$RESTORE_DIR" ]]; then
     exit 0
 fi
 
-# Detect GUI availability
+# Detect GUI availability (prefer aesthetic GTK4+Libadwaita app, fallback to Zenity, then CLI)
+has_gtk4_gui() {
+    [[ -f "$REPO_DIR/installer_gui.py" ]] \
+        && command -v python3 >/dev/null 2>&1 \
+        && python3 -c "import gi; gi.require_version('Gtk','4.0'); gi.require_version('Adw','1'); from gi.repository import Gtk, Adw" 2>/dev/null
+}
+
+if [[ "$MODE" == "auto" || "$MODE" == "gui" ]]; then
+    if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] && has_gtk4_gui; then
+        exec python3 "$REPO_DIR/installer_gui.py"
+    fi
+fi
+
 if [[ "$MODE" == "auto" ]]; then
     if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] && command -v zenity >/dev/null 2>&1; then
         MODE="gui"
@@ -72,7 +84,7 @@ if [[ "$MODE" == "auto" ]]; then
         MODE="cli"
     fi
 elif [[ "$MODE" == "gui" ]] && ! command -v zenity >/dev/null 2>&1; then
-    echo -e "${YELLOW}Zenity not found — falling back to CLI mode. (Install with: sudo pacman -S zenity)${RESET}"
+    echo -e "${YELLOW}GTK4/Zenity not found — falling back to CLI mode. (Install with: sudo pacman -S zenity)${RESET}"
     MODE="cli"
 fi
 
