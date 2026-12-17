@@ -14,7 +14,13 @@
 
 [Showcase](#-showcase) • [Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Credits](#-credits)
 
-<br />
+</div>
+
+> [!NOTE]
+> **Migrating from Hyprland + Noctalia?**
+> This setup was originally built on top of **CachyOS + Hyprland + Noctalia** and seamlessly transitions your desktop to **Lucid (Quickshell)**. Running `./install.sh` automatically detects Noctalia, backs up all your old configs to `~/.config-backup-<timestamp>`, switches cleanly to Lucid, and supports 1-command rollback if you ever want to go back!
+
+<div align="center">
 
 <img src="assets/desktop.png" alt="Lucid Hyprland Desktop" width="100%" />
 
@@ -143,16 +149,42 @@ lucid-dotfiles/
 ## 🚀 Installation
 
 > [!IMPORTANT]
-> Designed for **Arch / CachyOS** with **Hyprland**. Existing folders in `~/.config/` are automatically backed up to `~/.config-backup-<timestamp>` before anything is overwritten.
+> Designed for **CachyOS / Arch Linux** with **Hyprland** (including existing **Hyprland + Noctalia** setups). Everything in `~/.config/` that will be replaced (including `~/.config/noctalia`) is automatically backed up to `~/.config-backup-<timestamp>` before applying Lucid.
 
+### Step 1 — Prerequisites
+Make sure `git` and `zenity` (for the GUI installer) are installed:
+```bash
+sudo pacman -S --needed git zenity
+```
+
+### Step 2 — Clone the Repository
 ```bash
 git clone https://github.com/Haqim18390/lucid-dotfiles.git
 cd lucid-dotfiles
-./install.sh
 ```
 
-> [!TIP]
-> After installation finishes, **log out and log back in** (or reboot) so UWSM environment variables, Zen Browser transparency, and Hyprland modules take full effect. Press `Super + /` anytime to view the live keybinds sheet.
+### Step 3 — Run the Installer (GUI or CLI)
+- **GUI Installer (recommended — launches automatically on desktop):**
+  ```bash
+  ./install.sh
+  ```
+- **Interactive Terminal (CLI) Installer:**
+  ```bash
+  ./install.sh --cli
+  ```
+- **Unattended Install (accept all defaults):**
+  ```bash
+  ./install.sh --yes
+  ```
+
+### Step 4 — Finish Up
+**Log out and log back in** (or reboot) so UWSM environment variables, Zen Browser transparency, and all Hyprland modules load cleanly. Press `Super + /` anytime to open the live keybinds cheat sheet.
+
+### ↩️ Rollback (Restore Previous Config / Noctalia)
+Want to revert to your previous setup? Restore your automatic backup in one command:
+```bash
+./install.sh --restore ~/.config-backup-<timestamp>
+```
 
 ---
 
