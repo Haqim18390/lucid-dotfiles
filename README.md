@@ -39,13 +39,11 @@
 | :---: | :---: |
 | ![Wallpapers](assets/wallpapers.png) | ![Weather Panel](assets/weather-panel.png) |
 
+| Control Center & Quick Settings | Spotify Party Visualizer & Live Lyrics |
+| :---: | :---: |
+| ![Control Center](assets/control-center.png) | ![Spotify Party Visualizer](assets/spotify-visualizer.png) |
+
 <div align="center">
-
-**Spotify Party Visualizer & Live Lyrics**
-
-<img src="assets/spotify-visualizer.png" alt="Spotify Party Visualizer" width="100%" />
-
-<br /><br />
 
 **Live Demo Preview** *(click to watch full video with audio)*
 
