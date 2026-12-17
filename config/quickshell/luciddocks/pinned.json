@@ -1,0 +1,53 @@
+{
+    "pinnedApps": [
+        {
+            "appId": "zen",
+            "appKey": "zen",
+            "command": "/opt/zen-browser-bin/zen-bin",
+            "iconName": "zen-browser",
+            "name": "Zen Browser"
+        },
+        {
+            "appId": "lucid.lumen",
+            "appKey": "lucid.lumen",
+            "command": "\"/home/syaqim/.config/quickshell/lucidlumen/lumen\"",
+            "iconName": "/home/syaqim/.config/quickshell/lucidlumen/lumen.svg",
+            "name": "Lumen"
+        },
+        {
+            "appId": "steam",
+            "appKey": "steam",
+            "command": "/usr/bin/steam",
+            "iconName": "steam",
+            "name": "Steam"
+        },
+        {
+            "appId": "proton.vpn.app.gtk",
+            "appKey": "proton.vpn.app.gtk",
+            "command": "protonvpn-app",
+            "iconName": "proton-vpn-logo",
+            "name": "Proton VPN"
+        },
+        {
+            "appId": "kitty",
+            "appKey": "kitty",
+            "command": "kitty",
+            "iconName": "kitty",
+            "name": "kitty"
+        },
+        {
+            "appId": "brave-browser",
+            "appKey": "pinned-brave-browser-1797184387728-5",
+            "command": "brave",
+            "iconName": "brave-desktop",
+            "name": "Brave"
+        },
+        {
+            "appId": "brave-hnpfjngllnobngcgfapefoaidbinmjnm-Default",
+            "appKey": "pinned-brave-hnpfjngllnobngcgfapefoaidbinmjnm-default-1797305521300-6",
+            "command": "/opt/brave-bin/brave --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm",
+            "iconName": "/home/syaqim/.local/share/icons/hicolor/512x512/apps/brave-hnpfjngllnobngcgfapefoaidbinmjnm-Default.png",
+            "name": "WhatsApp Web"
+        }
+    ]
+}

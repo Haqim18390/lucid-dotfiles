@@ -1,0 +1,266 @@
+{
+  "nextId": 40,
+  "boardFull": true,
+  "laidScale": 1,
+  "preset": "",
+  "saved": [],
+  "last": [
+    {
+      "uid": "w17",
+      "type": "clock",
+      "variant": "stack",
+      "wx": 1592,
+      "wy": 284,
+      "bw": 220,
+      "bh": 236,
+      "pinned": false,
+      "zoom": 1.31,
+      "zOrder": 57,
+      "screenName": "",
+      "opts": {
+        "hourMode": "auto",
+        "seconds": false,
+        "dot": true,
+        "showDate": true,
+        "shape": "cookie9",
+        "zones": "eu",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w24",
+      "type": "media",
+      "variant": "card",
+      "wx": 1592,
+      "wy": 609,
+      "bw": 288,
+      "bh": 435,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 58,
+      "screenName": "",
+      "opts": {
+        "artTint": true,
+        "showProgress": true,
+        "scroll": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w31",
+      "type": "calendar",
+      "variant": "month",
+      "wx": 40,
+      "wy": 100,
+      "bw": 300,
+      "bh": 306,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 55,
+      "screenName": "",
+      "opts": {
+        "showMonthName": true,
+        "tone": "auto"
+      }
+    }
+  ],
+  "stash": [
+    {
+      "uid": "w16",
+      "type": "notes",
+      "variant": "sticky",
+      "wx": 40,
+      "wy": 360,
+      "bw": 244,
+      "bh": 244,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 26,
+      "screenName": "",
+      "opts": {
+        "tint": "tertiary",
+        "edited": 0,
+        "text": "",
+        "tone": "auto"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "uid": "w17",
+      "type": "clock",
+      "variant": "stack",
+      "wx": 40,
+      "wy": 401,
+      "bw": 220,
+      "bh": 236,
+      "pinned": false,
+      "zoom": 1.36,
+      "zOrder": 81,
+      "screenName": "",
+      "opts": {
+        "hourMode": "auto",
+        "seconds": true,
+        "dot": true,
+        "showDate": true,
+        "shape": "cookie9",
+        "zones": "eu",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w24",
+      "type": "media",
+      "variant": "card",
+      "wx": 356,
+      "wy": 401,
+      "bw": 288,
+      "bh": 435,
+      "pinned": false,
+      "zoom": 1.09,
+      "zOrder": 83,
+      "screenName": "",
+      "opts": {
+        "artTint": true,
+        "showProgress": true,
+        "scroll": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w31",
+      "type": "calendar",
+      "variant": "month",
+      "wx": 40,
+      "wy": 738,
+      "bw": 300,
+      "bh": 306,
+      "pinned": false,
+      "zoom": 1,
+      "zOrder": 80,
+      "screenName": "",
+      "opts": {
+        "showMonthName": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w34",
+      "type": "visualiser",
+      "variant": "bars",
+      "wx": 0,
+      "wy": 1060,
+      "bw": 1920,
+      "bh": 140,
+      "pinned": true,
+      "zoom": 1,
+      "zOrder": 68,
+      "screenName": "",
+      "opts": {
+        "density": "fine",
+        "tint": "accent",
+        "frost": true,
+        "rounded": true,
+        "flip": false,
+        "idleFade": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w35",
+      "type": "weather",
+      "variant": "compact",
+      "wx": 356,
+      "wy": 890,
+      "bw": 196,
+      "bh": 96,
+      "pinned": false,
+      "zoom": 1.6,
+      "zOrder": 79,
+      "screenName": "",
+      "opts": {
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w36",
+      "type": "battery",
+      "variant": "bar",
+      "wx": 1581,
+      "wy": 100,
+      "bw": 260,
+      "bh": 112,
+      "pinned": false,
+      "zoom": 1.15,
+      "zOrder": 77,
+      "screenName": "",
+      "opts": {
+        "showTime": true,
+        "warnLow": true,
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w37",
+      "type": "system",
+      "variant": "rings",
+      "wx": 1579,
+      "wy": 245,
+      "bw": 320,
+      "bh": 150,
+      "pinned": false,
+      "zoom": 0.94,
+      "zOrder": 82,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": true,
+        "showGpu": true,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w38",
+      "type": "system",
+      "variant": "graph",
+      "wx": 1579,
+      "wy": 402,
+      "bw": 320,
+      "bh": 200,
+      "pinned": false,
+      "zoom": 0.94,
+      "zOrder": 75,
+      "screenName": "",
+      "opts": {
+        "showCpu": true,
+        "showRam": true,
+        "showDisk": true,
+        "showTemp": false,
+        "showGpu": false,
+        "interval": "2",
+        "tone": "auto"
+      }
+    },
+    {
+      "uid": "w39",
+      "type": "todo",
+      "variant": "list",
+      "wx": 1581,
+      "wy": 606,
+      "bw": 290,
+      "bh": 300,
+      "pinned": false,
+      "zoom": 1.03,
+      "zOrder": 76,
+      "screenName": "",
+      "opts": {
+        "hideDone": false,
+        "items": "[]",
+        "tone": "auto"
+      }
+    }
+  ]
+}

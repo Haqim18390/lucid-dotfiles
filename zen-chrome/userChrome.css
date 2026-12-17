@@ -1,0 +1,59 @@
+@import url("lucid-zen.css");
+@import url("nebula/chrome.css");
+
+/* Nebula variable defaults (normally injected by Sine) + readable frosted compact sidebar */
+:root {
+  --var-nebula-glass-blur: 28px;
+  --var-nebula-glass-saturation: 150%;
+  --var-nebula-color-glass-light: rgb(245 245 250 / 82%);
+  --var-nebula-color-glass-dark: rgb(20 22 28 / 84%);
+  --var-nebula-border-radius: 13px;
+  --var-nebula-essentials-width: 60px;
+  --var-nebula-workspace-grayscale: 100%;
+  --var-nebula-ui-tint-light: rgb(255 255 255 / 35%);
+  --var-nebula-ui-tint-dark: rgb(16 18 24 / 72%);
+  --var-nebula-website-tint-light: rgb(255 255 255 / 0%);
+  --var-nebula-website-tint-dark: rgb(0 0 0 / 0%);
+  --var-nebula-tabs-minimum-light: rgb(255 255 255 / 15%);
+  --var-nebula-tabs-minimum-dark: rgb(255 255 255 / 6%);
+  --var-nebula-tabs-default-light: rgb(255 255 255 / 30%);
+  --var-nebula-tabs-default-dark: rgb(255 255 255 / 10%);
+  --var-nebula-tabs-hover-light: rgb(255 255 255 / 45%);
+  --var-nebula-tabs-hover-dark: rgb(255 255 255 / 16%);
+  --var-nebula-tabs-selected-light: rgb(255 255 255 / 60%);
+  --var-nebula-tabs-selected-dark: rgb(255 255 255 / 22%);
+  --var-nebula-color-shadow-light: rgb(0 0 0 / 12%);
+  --var-nebula-color-shadow-dark: rgb(0 0 0 / 55%);
+}
+
+/* True frosted glass for Compact Mode sidebar (remove opaque backing layers) */
+#Nebula-titlebar-background,
+#Nebula-titlebar-background.visible {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+
+.zen-toolbar-background::before,
+.zen-toolbar-background::after {
+  background: transparent !important;
+}
+
+html[nebula-compact-mode] #titlebar > .zen-browser-generic-background {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--lucid-frame, #181a20) 52%, transparent),
+    color-mix(in srgb, var(--lucid-frame, #181a20) 36%, transparent)
+  ) !important;
+  backdrop-filter: blur(28px) saturate(180%) brightness(0.92) !important;
+  border: 1px solid rgb(255 255 255 / 16%) !important;
+  box-shadow:
+    0 14px 40px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 18%) !important;
+}
+
+:root[zen-compact-mode="true"] #navigator-toolbox {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}

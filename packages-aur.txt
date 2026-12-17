@@ -1,0 +1,4 @@
+antigravity-ide
+spicetify-cli
+spotify
+visual-studio-code-bin
