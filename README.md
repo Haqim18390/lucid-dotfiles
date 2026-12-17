@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/Shell-Lucid%20(Quickshell)-89B4FA?style=for-the-badge&logo=qt&logoColor=0b0f19" alt="Quickshell" />
   <img src="https://img.shields.io/badge/Browser-Zen%20%2B%20Nebula-F38BA8?style=for-the-badge&logo=firefox&logoColor=0b0f19" alt="Zen Browser" />
   <img src="https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-CBA6F7?style=for-the-badge&logo=gnubash&logoColor=0b0f19" alt="Kitty + Fish" />
+  <a href="https://drive.google.com/drive/folders/1Wj8JvMQLzxFJTC6Pfr5jAnvFGG18rgNx"><img src="https://img.shields.io/badge/Wallpapers-Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Download Wallpapers" /></a>
   <a href="https://trakteer.id/Qimjongunch/gift"><img src="https://img.shields.io/badge/Support-Trakteer-BE1E2D?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support on Trakteer" /></a>
 </p>
 
@@ -176,7 +177,14 @@ cd lucid-dotfiles
   ./install.sh --yes
   ```
 
-### Step 4 — Finish Up
+### Step 4 — Download Wallpapers (Optional)
+Download the full static & live wallpaper pack (1.3 GB) from Google Drive and place it in `~/Pictures/wallpapers/`:
+
+<a href="https://drive.google.com/drive/folders/1Wj8JvMQLzxFJTC6Pfr5jAnvFGG18rgNx">
+  <img src="https://img.shields.io/badge/Download%20Wallpapers-Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Download Wallpapers from Google Drive" />
+</a>
+
+### Step 5 — Finish Up
 **Log out and log back in** (or reboot) so UWSM environment variables, Zen Browser transparency, and all Hyprland modules load cleanly. Press `Super + /` anytime to open the live keybinds cheat sheet.
 
 ### ↩️ Rollback (Restore Previous Config / Noctalia)
