@@ -12,7 +12,33 @@
   <img src="https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-CBA6F7?style=for-the-badge&logo=gnubash&logoColor=0b0f19" alt="Kitty + Fish" />
 </p>
 
-[Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Credits](#-credits)
+[Showcase](#-showcase) • [Features](#-features) • [Stack](#-setup-overview) • [Keybindings](#-keybindings--gestures) • [Installation](#-installation) • [Credits](#-credits)
+
+<br />
+
+<img src="assets/desktop.png" alt="Lucid Hyprland Desktop" width="100%" />
+
+</div>
+
+---
+
+## 🖼️ Showcase
+
+| Kitty Terminal & Fastfetch | Frosted App Launcher |
+| :---: | :---: |
+| ![Terminal](assets/terminal.png) | ![Launcher](assets/launcher.png) |
+
+| Live Wallpaper Picker | Clock & Weather Panel |
+| :---: | :---: |
+| ![Wallpapers](assets/wallpapers.png) | ![Weather Panel](assets/weather-panel.png) |
+
+<div align="center">
+
+**Spotify Party Visualizer & Live Lyrics**
+
+<img src="assets/spotify-visualizer.png" alt="Spotify Party Visualizer" width="100%" />
+
+🎬 **[Watch Full Desktop Demo Video (`demo.mp4`)](assets/demo.mp4)**
 
 </div>
 
