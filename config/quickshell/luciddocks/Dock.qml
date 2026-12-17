@@ -2019,6 +2019,9 @@ PanelWindow {
         if (path === "")
             return;
 
+        if (dockWindow.appliedWallpaper !== "")
+            dockWindow.requestedWallpapers[dockWindow.appliedWallpaper] = true;
+
         dockWindow.appliedWallpaper = path;
         wallpaperState.current = path;
         if (!dockWindow.menuOpen)
@@ -2039,7 +2042,7 @@ PanelWindow {
     // back. Anything else (a keybind, another tool) moves the picker to it.
     function desktopWallpaperChanged() {
         var p = dockWindow.currentWallpaperPath();
-        if (p === "")
+        if (p === "" || p.indexOf("/lucid/live-frames/") !== -1)
             return;
 
         if (p === dockWindow.appliedWallpaper) {
