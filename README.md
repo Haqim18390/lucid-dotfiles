@@ -2,7 +2,7 @@
 
 # ✨ Lucid Dotfiles
 
-**A sleek, frosted-glass CachyOS + Hyprland desktop built around Lucid (Quickshell), Niri-style scrolling layout, custom trackpad gestures, and Nebula Zen Browser.**
+**A personal customization built on top of [Lucid](https://github.com/Sn3akyy1/lucid) (by `@Sn3akyy1`) on CachyOS + Hyprland — tailored with Niri-style scrolling window management, custom keybindings & trackpad gestures, Nebula Frosted Glass Zen Browser, and a GTK4 GUI installer.**
 
 <p>
   <img src="https://img.shields.io/badge/OS-CachyOS-00AA88?style=for-the-badge&logo=archlinux&logoColor=white" alt="CachyOS" />
@@ -202,8 +202,11 @@ Want to revert to your previous setup? Restore your automatic backup in one comm
 
 ## 🙏 Credits
 
+Huge credit to the upstream projects that make this desktop possible — this repository is a personal customization of **Lucid** focused on window management, keybindings, gestures, browser theming, and installation tooling:
+
+- **[Lucid](https://github.com/Sn3akyy1/lucid)** by [`@Sn3akyy1`](https://github.com/Sn3akyy1) — The original Quickshell desktop shell, widgets, bar, dock, lockscreen, and dynamic theming engine
 - **[Hyprland](https://hypr.land/)** — Dynamic tiling & scrolling Wayland compositor
-- **[Quickshell](https://quickshell.outfoxxed.me/)** & **Lucid** — Desktop shell & dynamic theming engine
+- **[Quickshell](https://quickshell.outfoxxed.me/)** — QtQuick-based Wayland shell framework
 - **[Zen-Nebula](https://github.com/JustAdumbPrsn/Zen-Nebula)** by `JustAdumbPrsn` — Base glassmorphism theme for Zen Browser
 - **[Spicetify](https://spicetify.app/)** — Spotify theming & Marketplace
 
