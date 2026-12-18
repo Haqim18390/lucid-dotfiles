@@ -56,11 +56,28 @@ if [[ -n "$RESTORE_DIR" ]]; then
     echo -e "${CYAN}==> Restoring configs from:${RESET} $RESTORE_DIR"
     pkill -x qs 2>/dev/null || true
     pkill -x quickshell 2>/dev/null || true
-    cp -a "$RESTORE_DIR"/. "$HOME/.config/"
+
+    # Remove newly created config folders/files that did not exist before install
+    if [[ -f "$RESTORE_DIR/.lucid-created-items" ]]; then
+        while IFS= read -r item; do
+            [[ -n "$item" && "$item" != */* && "$item" != "." && "$item" != ".." ]] || continue
+            if [[ -e "$HOME/.config/$item" ]]; then
+                echo "    Removing newly added ~/.config/$item"
+                rm -rf "${HOME:?}/.config/$item"
+            fi
+        done < "$RESTORE_DIR/.lucid-created-items"
+    fi
+
+    # Restore backed-up configs (excluding internal manifest)
+    for entry in "$RESTORE_DIR"/*; do
+        [[ -e "$entry" ]] || continue
+        cp -a "$entry" "$HOME/.config/"
+    done
+
     if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
         hyprctl reload || true
     fi
-    echo -e "${GREEN}✓ Restore complete!${RESET} Log out and log back in for all changes to apply."
+    echo -e "${GREEN}✓ Clean restore complete!${RESET} Log out and log back in for all changes to apply."
     exit 0
 fi
 
@@ -97,8 +114,9 @@ if [[ -d "$HOME/.config/noctalia" ]] \
 fi
 
 # Default component selections
-DO_NATIVE=1
-DO_AUR=1
+DO_CORE=1
+DO_APPS=0
+DO_AUR=0
 DO_DOTFILES=1
 DO_ZEN=1
 DO_SPICETIFY=1
@@ -121,10 +139,16 @@ ensure_sudo() {
 }
 
 # ---- Core installation steps ----
-step_native() {
-    [[ -f "$REPO_DIR/packages-native.txt" ]] || return 0
-    echo "[step] Installing native pacman packages..." | tee -a "$LOG_FILE"
-    sudo pacman -S --needed --noconfirm - < "$REPO_DIR/packages-native.txt" >> "$LOG_FILE" 2>&1 || true
+step_core() {
+    [[ -f "$REPO_DIR/packages-core.txt" ]] || return 0
+    echo "[step] Installing core desktop packages (packages-core.txt)..." | tee -a "$LOG_FILE"
+    sudo pacman -S --needed --noconfirm - < "$REPO_DIR/packages-core.txt" >> "$LOG_FILE" 2>&1 || true
+}
+
+step_apps() {
+    [[ -f "$REPO_DIR/packages-apps.txt" ]] || return 0
+    echo "[step] Installing optional daily apps (packages-apps.txt)..." | tee -a "$LOG_FILE"
+    sudo pacman -S --needed --noconfirm - < "$REPO_DIR/packages-apps.txt" >> "$LOG_FILE" 2>&1 || true
 }
 
 step_aur() {
@@ -150,13 +174,16 @@ step_dotfiles() {
         echo "[info] Backed up ~/.config/noctalia -> $BACKUP_DIR/noctalia" | tee -a "$LOG_FILE"
     fi
 
-    # Backup every config item that will be replaced
+    # Backup every config item that will be replaced, and record newly created ones for clean --restore
+    mkdir -p "$BACKUP_DIR"
+    : > "$BACKUP_DIR/.lucid-created-items"
     for item in "$REPO_DIR"/config/*; do
         local name
         name="$(basename "$item")"
         if [[ -e "$HOME/.config/$name" ]]; then
-            mkdir -p "$BACKUP_DIR"
             cp -a "$HOME/.config/$name" "$BACKUP_DIR/"
+        else
+            printf '%s\n' "$name" >> "$BACKUP_DIR/.lucid-created-items"
         fi
     done
 
@@ -250,18 +277,20 @@ run_gui() {
         --text="Choose what you want to install or apply:" \
         --column="Install" --column="ID" --column="Description" \
         --hide-column=2 \
-        TRUE "native"    "Install native pacman packages (packages-native.txt)" \
-        TRUE "aur"       "Install AUR packages via paru/yay (packages-aur.txt)" \
-        TRUE "dotfiles"  "Migrate Noctalia/Hyprland configs & apply Lucid dotfiles" \
-        TRUE "zen"       "Set Zen Browser default + Nebula Frosted Glass theme" \
-        TRUE "spicetify" "Configure Spicetify permissions (/opt/spotify)" \
+        TRUE  "core"      "Install core Hyprland + Lucid packages (packages-core.txt)" \
+        FALSE "apps"      "Install optional daily apps (Zen, Discord, OBS, Steam, etc.)" \
+        FALSE "aur"       "Install optional AUR apps via paru/yay (Spotify, VS Code, Spicetify)" \
+        TRUE  "dotfiles"  "Migrate Noctalia/Hyprland configs & apply Lucid dotfiles" \
+        TRUE  "zen"       "Set Zen Browser default + Nebula Frosted Glass theme" \
+        TRUE  "spicetify" "Configure Spicetify permissions (/opt/spotify)" \
         2>/dev/null) || exit 0
 
-    DO_NATIVE=0; DO_AUR=0; DO_DOTFILES=0; DO_ZEN=0; DO_SPICETIFY=0
+    DO_CORE=0; DO_APPS=0; DO_AUR=0; DO_DOTFILES=0; DO_ZEN=0; DO_SPICETIFY=0
     IFS='|' read -ra selected <<< "$choices"
     for item in "${selected[@]}"; do
         case "$item" in
-            native) DO_NATIVE=1 ;;
+            core) DO_CORE=1 ;;
+            apps) DO_APPS=1 ;;
             aur) DO_AUR=1 ;;
             dotfiles) DO_DOTFILES=1 ;;
             zen) DO_ZEN=1 ;;
@@ -269,18 +298,22 @@ run_gui() {
         esac
     done
 
-    if [[ $DO_NATIVE -eq 1 || $DO_AUR -eq 1 || $DO_SPICETIFY -eq 1 ]]; then
-        ensure_sudo || { DO_NATIVE=0; DO_AUR=0; DO_SPICETIFY=0; }
+    if [[ $DO_CORE -eq 1 || $DO_APPS -eq 1 || $DO_AUR -eq 1 || $DO_SPICETIFY -eq 1 ]]; then
+        ensure_sudo || { DO_CORE=0; DO_APPS=0; DO_AUR=0; DO_SPICETIFY=0; }
     fi
 
     (
         echo "5";  echo "# Starting Lucid Dotfiles installation..."
-        if [[ $DO_NATIVE -eq 1 ]]; then
-            echo "20"; echo "# Installing native pacman packages..."
-            step_native
+        if [[ $DO_CORE -eq 1 ]]; then
+            echo "20"; echo "# Installing core desktop packages..."
+            step_core
+        fi
+        if [[ $DO_APPS -eq 1 ]]; then
+            echo "35"; echo "# Installing optional daily apps..."
+            step_apps
         fi
         if [[ $DO_AUR -eq 1 ]]; then
-            echo "45"; echo "# Installing AUR packages..."
+            echo "50"; echo "# Installing AUR packages..."
             step_aur
         fi
         if [[ $DO_DOTFILES -eq 1 ]]; then
@@ -325,27 +358,31 @@ run_cli() {
     echo ""
 
     if [[ $AUTO_YES -eq 0 ]]; then
-        read -rp "1. Install native pacman packages (packages-native.txt)? [Y/n] " a
-        [[ "${a:-Y}" =~ ^[Yy]$ ]] || DO_NATIVE=0
+        read -rp "1. Install core Hyprland + Lucid packages (packages-core.txt)? [Y/n] " a
+        [[ "${a:-Y}" =~ ^[Yy]$ ]] || DO_CORE=0
 
-        read -rp "2. Install AUR packages via paru/yay (packages-aur.txt)? [Y/n] " a
-        [[ "${a:-Y}" =~ ^[Yy]$ ]] || DO_AUR=0
+        read -rp "2. Install optional daily apps (packages-apps.txt)? [y/N] " a
+        [[ "${a:-N}" =~ ^[Yy]$ ]] && DO_APPS=1 || DO_APPS=0
 
-        read -rp "3. Backup old configs & apply Lucid + Hyprland dotfiles? [Y/n] " a
+        read -rp "3. Install optional AUR apps via paru/yay (packages-aur.txt)? [y/N] " a
+        [[ "${a:-N}" =~ ^[Yy]$ ]] && DO_AUR=1 || DO_AUR=0
+
+        read -rp "4. Backup old configs & apply Lucid + Hyprland dotfiles? [Y/n] " a
         [[ "${a:-Y}" =~ ^[Yy]$ ]] || DO_DOTFILES=0
 
-        read -rp "4. Set Zen Browser default & install Nebula Frosted Glass theme? [Y/n] " a
+        read -rp "5. Set Zen Browser default & install Nebula Frosted Glass theme? [Y/n] " a
         [[ "${a:-Y}" =~ ^[Yy]$ ]] || DO_ZEN=0
 
-        read -rp "5. Configure Spicetify permissions (/opt/spotify)? [Y/n] " a
+        read -rp "6. Configure Spicetify permissions (/opt/spotify)? [Y/n] " a
         [[ "${a:-Y}" =~ ^[Yy]$ ]] || DO_SPICETIFY=0
     fi
 
-    if [[ $DO_NATIVE -eq 1 || $DO_AUR -eq 1 || $DO_SPICETIFY -eq 1 ]]; then
+    if [[ $DO_CORE -eq 1 || $DO_APPS -eq 1 || $DO_AUR -eq 1 || $DO_SPICETIFY -eq 1 ]]; then
         ensure_sudo
     fi
 
-    [[ $DO_NATIVE -eq 1 ]]    && { echo -e "${CYAN}==> Installing native packages...${RESET}"; step_native; }
+    [[ $DO_CORE -eq 1 ]]      && { echo -e "${CYAN}==> Installing core packages...${RESET}"; step_core; }
+    [[ $DO_APPS -eq 1 ]]      && { echo -e "${CYAN}==> Installing optional daily apps...${RESET}"; step_apps; }
     [[ $DO_AUR -eq 1 ]]       && { echo -e "${CYAN}==> Installing AUR packages...${RESET}"; step_aur; }
     [[ $DO_DOTFILES -eq 1 ]]  && { echo -e "${CYAN}==> Migrating & applying Lucid dotfiles...${RESET}"; step_dotfiles; }
     [[ $DO_ZEN -eq 1 ]]       && { echo -e "${CYAN}==> Setting up Zen Browser + Nebula theme...${RESET}"; step_zen; }

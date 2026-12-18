@@ -1,0 +1,11 @@
+android-tools
+android-udev
+brave-bin
+discord
+dolphin
+github-cli
+gnome-calculator
+obs-studio
+steam
+telegram-desktop
+zen-browser-bin

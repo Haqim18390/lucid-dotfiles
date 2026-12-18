@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Browser-Zen%20%2B%20Nebula-F38BA8?style=for-the-badge&logo=firefox&logoColor=0b0f19" alt="Zen Browser" />
   <img src="https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-CBA6F7?style=for-the-badge&logo=gnubash&logoColor=0b0f19" alt="Kitty + Fish" />
   <a href="https://drive.google.com/drive/folders/1Wj8JvMQLzxFJTC6Pfr5jAnvFGG18rgNx"><img src="https://img.shields.io/badge/Wallpapers-Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Download Wallpapers" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-A6E3A1?style=for-the-badge" alt="MIT License" /></a>
   <a href="https://trakteer.id/Qimjongunch/gift"><img src="https://img.shields.io/badge/Support-Trakteer-BE1E2D?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support on Trakteer" /></a>
 </p>
 
@@ -137,9 +138,13 @@ lucid-dotfiles/
 │   ├── starship.toml    # Starship prompt
 │   └── mimeapps.list    # Default apps (Zen Browser, Lumen, Lens)
 ├── zen-chrome/          # Zen Browser Nebula + Frosted Glass theme & user.js
-├── packages-native.txt  # Explicit pacman package list
-├── packages-aur.txt     # Explicit AUR package list
-└── install.sh           # Automated installer with config backup
+├── packages-core.txt    # Hardware-agnostic Hyprland + Lucid core packages
+├── packages-apps.txt    # Optional daily apps (Zen, Discord, OBS, Steam, etc.)
+├── packages-aur.txt     # Optional AUR apps (Spotify, VS Code, Spicetify)
+├── installer_gui.py     # Aesthetic GTK4 + Libadwaita GUI installer
+├── install.sh           # Entrypoint (GTK4 GUI -> Zenity -> CLI + clean rollback)
+├── CHANGELOG.md         # Release & fix history
+└── LICENSE              # MIT License
 ```
 
 </details>

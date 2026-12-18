@@ -237,18 +237,24 @@ class LucidInstallerWindow(Adw.ApplicationWindow):
         group.set_title("Components")
         group.set_description("Choose what to install or configure")
 
-        native_count = count_lines(os.path.join(REPO_DIR, "packages-native.txt"))
+        core_count = count_lines(os.path.join(REPO_DIR, "packages-core.txt"))
+        apps_count = count_lines(os.path.join(REPO_DIR, "packages-apps.txt"))
         aur_count = count_lines(os.path.join(REPO_DIR, "packages-aur.txt"))
 
-        self.sw_native = self._make_switch_row(
-            "Native Pacman Packages",
-            f"Install {native_count} official repo packages (packages-native.txt)",
+        self.sw_core = self._make_switch_row(
+            "Core Desktop Packages",
+            f"Install {core_count} hardware-agnostic Hyprland + Lucid packages (packages-core.txt)",
             True,
         )
+        self.sw_apps = self._make_switch_row(
+            "Optional Daily Apps",
+            f"Install {apps_count} optional apps (Zen, Discord, OBS, Steam, etc.)",
+            False,
+        )
         self.sw_aur = self._make_switch_row(
-            "AUR Packages (paru / yay)",
-            f"Install {aur_count} AUR packages (Spotify, VS Code, Spicetify, Antigravity)",
-            True,
+            "Optional AUR Apps (paru / yay)",
+            f"Install {aur_count} AUR apps (Spotify, VS Code, Spicetify, Antigravity)",
+            False,
         )
         self.sw_dotfiles = self._make_switch_row(
             "Lucid + Hyprland Dotfiles",
@@ -266,7 +272,7 @@ class LucidInstallerWindow(Adw.ApplicationWindow):
             True,
         )
 
-        for row in (self.sw_native, self.sw_aur, self.sw_dotfiles, self.sw_zen, self.sw_spicetify):
+        for row in (self.sw_core, self.sw_apps, self.sw_aur, self.sw_dotfiles, self.sw_zen, self.sw_spicetify):
             group.add(row)
         content.append(group)
 
@@ -365,7 +371,8 @@ class LucidInstallerWindow(Adw.ApplicationWindow):
         if self.installing:
             return
         need_sudo = (
-            self.sw_native.get_active()
+            self.sw_core.get_active()
+            or self.sw_apps.get_active()
             or self.sw_aur.get_active()
             or self.sw_spicetify.get_active()
         )
@@ -420,13 +427,14 @@ class LucidInstallerWindow(Adw.ApplicationWindow):
         self.log_expander.set_expanded(True)
 
         opts = {
-            "native": self.sw_native.get_active(),
+            "core": self.sw_core.get_active(),
+            "apps": self.sw_apps.get_active(),
             "aur": self.sw_aur.get_active(),
             "dotfiles": self.sw_dotfiles.get_active(),
             "zen": self.sw_zen.get_active(),
             "spicetify": self.sw_spicetify.get_active(),
         }
-        for sw in (self.sw_native, self.sw_aur, self.sw_dotfiles, self.sw_zen, self.sw_spicetify):
+        for sw in (self.sw_core, self.sw_apps, self.sw_aur, self.sw_dotfiles, self.sw_zen, self.sw_spicetify):
             sw.set_sensitive(False)
 
         threading.Thread(target=self._run_worker, args=(opts,), daemon=True).start()
@@ -449,11 +457,19 @@ class LucidInstallerWindow(Adw.ApplicationWindow):
         try:
             self._set_status("Starting installation...", 0.05)
 
-            if opts["native"] and os.path.isfile(os.path.join(REPO_DIR, "packages-native.txt")):
-                self._set_status("Installing native pacman packages...", 0.18)
-                self._append_log("==> Installing native pacman packages...")
+            if opts["core"] and os.path.isfile(os.path.join(REPO_DIR, "packages-core.txt")):
+                self._set_status("Installing core desktop packages...", 0.16)
+                self._append_log("==> Installing core desktop packages (packages-core.txt)...")
                 self._run_cmd(
-                    f'sudo pacman -S --needed --noconfirm - < "{REPO_DIR}/packages-native.txt"',
+                    f'sudo pacman -S --needed --noconfirm - < "{REPO_DIR}/packages-core.txt"',
+                    shell=True,
+                )
+
+            if opts["apps"] and os.path.isfile(os.path.join(REPO_DIR, "packages-apps.txt")):
+                self._set_status("Installing optional daily apps...", 0.30)
+                self._append_log("==> Installing optional daily apps (packages-apps.txt)...")
+                self._run_cmd(
+                    f'sudo pacman -S --needed --noconfirm - < "{REPO_DIR}/packages-apps.txt"',
                     shell=True,
                 )
 
@@ -481,15 +497,22 @@ class LucidInstallerWindow(Adw.ApplicationWindow):
                     shutil.copytree(noct, os.path.join(BACKUP_DIR, "noctalia"), dirs_exist_ok=True)
                     self._append_log(f"    Backed up ~/.config/noctalia")
 
+                os.makedirs(BACKUP_DIR, exist_ok=True)
+                created_items = []
                 for item in glob.glob(os.path.join(REPO_DIR, "config", "*")):
                     name = os.path.basename(item)
                     dst = os.path.join(cfg_root, name)
                     if os.path.exists(dst):
-                        os.makedirs(BACKUP_DIR, exist_ok=True)
                         if os.path.isdir(dst):
                             shutil.copytree(dst, os.path.join(BACKUP_DIR, name), dirs_exist_ok=True)
                         else:
                             shutil.copy2(dst, os.path.join(BACKUP_DIR, name))
+                    else:
+                        created_items.append(name)
+
+                with open(os.path.join(BACKUP_DIR, ".lucid-created-items"), "w", encoding="utf-8") as mf:
+                    for name in created_items:
+                        mf.write(name + "\n")
 
                 if self.has_noctalia:
                     self._append_log("==> Stopping Noctalia / old Quickshell...")

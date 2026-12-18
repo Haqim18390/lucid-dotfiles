@@ -8,9 +8,11 @@ All notable changes to **Lucid Dotfiles (CachyOS + Hyprland)** are documented he
 - **Live Wallpaper Carousel Snap-Back (`Dock.qml`):** Fixed a race condition where switching between live wallpapers caused the carousel to snap back to the previous wallpaper when `current_wallpaper` updated before `LiveWall.video`. `applyWallpaper()` now tracks the previous wallpaper in `requestedWallpapers`, and `desktopWallpaperChanged()` ignores intermediate `/lucid/live-frames/` updates until the live video switches.
 
 ### Added
-- **GUI + CLI Installer (`install.sh`):**
-  - Added Zenity-based GUI installer with component checklist, progress bar, and automatic fallback to interactive CLI (`--cli`, `--yes`).
-  - Added automatic **Hyprland + Noctalia → Lucid** detection and safe migration with timestamped backups (`~/.config-backup-<timestamp>`) and 1-command rollback (`./install.sh --restore <dir>`).
+- **Hardware-Agnostic Package Split:** Split `packages-native.txt` into portable `packages-core.txt` (Hyprland + Lucid essentials only, zero GPU/CPU drivers or kernels) and optional `packages-apps.txt` (daily apps).
+- **MIT `LICENSE`:** Added MIT license to repository root.
+- **GUI + CLI Installer (`install.sh` & `installer_gui.py`):**
+  - Added custom **GTK4 + Libadwaita** GUI installer with preview hero card, toggle switches, live log drawer, and automatic fallback to Zenity → interactive CLI (`--cli`, `--yes`).
+  - Added automatic **Hyprland + Noctalia → Lucid** detection and safe migration with timestamped backups (`~/.config-backup-<timestamp>`) and clean 1-command rollback (`./install.sh --restore <dir>`) that also removes newly created config folders via `.lucid-created-items`.
 - **Showcase Media (`README.md` & `assets/`):**
   - Added 6 desktop showcase screenshots (Desktop, Kitty + Fastfetch, App Launcher, Live Wallpaper Picker, Clock & Weather Panel, Spotify Party Visualizer).
   - Added compressed 720p demo video (`assets/demo.mp4`) and auto-playing animated WebP preview (`assets/preview.webp`).
